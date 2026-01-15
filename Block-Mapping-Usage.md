@@ -25,7 +25,7 @@ List<Vector3i> ores = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "
 
 ## Block Name Reference
 
-All 3,951 block names are available in `src/main/java/org/grounditems/lib/BlockIds.java`.
+All 3,951 block names are available in `src/main/java/org/hytaledevlib/lib/BlockIds.java`.
 
 ## Looking Up Block Names
 
