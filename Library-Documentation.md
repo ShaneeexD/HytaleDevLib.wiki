@@ -484,56 +484,53 @@ for (Map.Entry<String, Integer> entry : entityCounts.entrySet()) {
 }
 ```
 
-#### Spawning Entities
-Entity spawning in Hytale requires manual ECS setup. Here's how to spawn entities:
+#### `spawnNPC(world, roleName, position)` / `spawnNPC(world, roleName, x, y, z)`
+Spawn an NPC entity by role name (recommended method).
 
 ```java
-// Spawning entities requires access to the EntityStore and proper component setup
-world.execute(() -> {
-    // 1. Get the EntityStore
-    EntityStore entityStore = world.getEntityStore();
-    Store<EntityStore> store = entityStore.getStore();
-    
-    // 2. Create a new entity holder
-    Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
-    
-    // 3. Get the model asset for the entity you want to spawn
-    // Available entity models: Cow, Deer_Doe, Minnow, Fox, Rabbit, Pig, Sheep, etc.
-    // Full list: https://hytalemodding.dev/en/docs/server/entities
-    ModelAsset modelAsset = ModelAsset.getAssetMap().getAsset("Cow");
-    Model model = Model.createScaledModel(modelAsset, 1.0f);
-    
-    // 4. Define spawn position
-    Vector3d spawnPos = new Vector3d(100, 64, 100);
-    
-    // 5. Add required components to the entity
-    holder.addComponent(TransformComponent.getComponentType(), 
-        new TransformComponent(spawnPos, new Vector3f(0, 0, 0)));
-    holder.addComponent(PersistentModel.getComponentType(), 
-        new PersistentModel(model.toReference()));
-    holder.addComponent(ModelComponent.getComponentType(), 
-        new ModelComponent(model));
-    holder.addComponent(BoundingBox.getComponentType(), 
-        new BoundingBox(model.getBoundingBox()));
-    holder.addComponent(NetworkId.getComponentType(), 
-        new NetworkId(store.getExternalData().takeNextNetworkId()));
-    holder.addComponent(Interactions.getComponentType(), 
-        new Interactions());
-    
-    // 6. Add the entity to the world
-    entityStore.addEntity(holder, AddReason.SPAWN);
-    
-    WorldHelper.log(world, "Spawned entity at " + spawnPos);
-});
+// Spawn a cow at a position
+Vector3d spawnPos = new Vector3d(100, 64, 100);
+Entity cow = EntityHelper.spawnNPC(world, "Cow", spawnPos);
+if (cow != null) {
+    WorldHelper.log(world, "Successfully spawned a Cow!");
+}
+
+// Spawn using coordinates
+Entity deer = EntityHelper.spawnNPC(world, "Deer_Doe", 105, 64, 100);
+
+// Spawn with rotation (yaw in radians)
+Entity chicken = EntityHelper.spawnNPC(world, "Chicken", 110, 64, 100, (float) Math.PI);
 ```
 
-**Available Entity Models:**
-- Animals: `Cow`, `Pig`, `Sheep`, `Rabbit`, `Fox`, `Deer_Doe`, `Chicken`, `Horse`
-- Fish: `Minnow`, `Salmon`, `Pike`, `Catfish`, `Bluegill`
-- Hostile: `Skeleton_Fighter`, `Trork_Warrior`, `Goblin`, `Zombie`
-- And many more! See the [full entity list](https://hytalemodding.dev/en/docs/server/entities)
+**Available NPC Role Names:**
+- **Animals:** `Cow`, `Pig`, `Sheep`, `Rabbit`, `Fox`, `Deer_Doe`, `Chicken`, `Horse`
+- **Fish:** `Minnow`, `Salmon`, `Pike`, `Catfish`, `Bluegill`
+- **Hostile:** `Skeleton_Fighter`, `Trork_Warrior`, `Goblin`, `Zombie`
+- And many more! Any NPC role name in Hytale works.
 
-**Note:** Entity spawning is a complex process that requires proper component initialization. The above example shows the basic structure, but you may need to add additional components depending on the entity type. For more details, see the [Hytale Modding Documentation](https://hytalemodding.dev/en/docs/guides/plugin/spawning-entities).
+**How It Works:**
+EntityHelper uses Hytale's internal `NPCPlugin.spawnEntity()` method which properly:
+1. Looks up the role index by name
+2. Creates all required ECS components (Transform, HeadRotation, DisplayName, UUID, Model, etc.)
+3. Adds the entity to the EntityStore with proper initialization
+4. Returns the spawned NPCEntity
+
+**Example: Spawn multiple entities around player**
+```java
+Vector3d playerPos = EntityHelper.getPosition(player);
+
+// Spawn a cow in front
+Entity cow = EntityHelper.spawnNPC(world, "Cow", 
+    playerPos.getX() + 5, playerPos.getY(), playerPos.getZ());
+
+// Spawn a deer to the right
+Entity deer = EntityHelper.spawnNPC(world, "Deer_Doe",
+    playerPos.getX(), playerPos.getY(), playerPos.getZ() + 5);
+
+// Spawn a chicken behind with rotation
+Entity chicken = EntityHelper.spawnNPC(world, "Chicken",
+    playerPos.getX() - 5, playerPos.getY(), playerPos.getZ(), (float) Math.PI);
+```
 
 ---
 
