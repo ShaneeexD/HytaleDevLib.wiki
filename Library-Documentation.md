@@ -90,15 +90,6 @@ Block manipulation and world editing utilities.
 - Block-based game mechanics
 - Mining or construction features
 
-## Discovered API Information
-
-### Working Events
-- ✅ `AddPlayerToWorldEvent` - Player joins world
-- ✅ `LivingEntityInventoryChangeEvent` - Inventory changes (drops, pickups)
-- ✅ `BreakBlockEvent` - Block breaking (via global listener)
-- ❌ `DropItemEvent` - Does NOT fire for player inventory drops
-- ❌ `InteractivelyPickupItemEvent` - Needs testing
-
 ### Component Paths
 ```java
 // Items
