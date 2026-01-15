@@ -253,6 +253,86 @@ WorldHelper.waitTicks(world, 20, () -> {
 
 **Note:** The tick tracker uses a background timer that polls `world.getTick()` every 50ms and executes callbacks on the world's main thread for thread safety. The `waitTicks` method creates a self-canceling timer for one-time execution.
 
+#### Time and Day System
+
+Get and manipulate the in-game time and day cycle.
+
+**Getting Time Information:**
+```java
+// Get current game date/time
+LocalDateTime gameDateTime = WorldHelper.getGameDateTime(world);
+WorldHelper.log(world, "Current time: " + gameDateTime);
+
+// Get specific time components
+int year = WorldHelper.getYear(world);              // Current year
+int dayOfYear = WorldHelper.getDayOfYear(world);    // Day of year (1-365)
+int hour = WorldHelper.getCurrentHour(world);       // Hour (0-23)
+
+// Get day progress (0.0 = midnight, 0.5 = noon, 1.0 = next midnight)
+float dayProgress = WorldHelper.getDayProgress(world);
+WorldHelper.log(world, "Day is " + (dayProgress * 100) + "% complete");
+```
+
+**Day/Night Detection:**
+```java
+// Check if it's day or night
+if (WorldHelper.isDaytime(world)) {
+    WorldHelper.log(world, "It's daytime!");
+}
+
+if (WorldHelper.isNighttime(world)) {
+    WorldHelper.log(world, "It's nighttime!");
+}
+
+// Get sunlight factor (0.0 = night, 1.0 = full daylight)
+double sunlight = WorldHelper.getSunlightFactor(world);
+WorldHelper.log(world, "Sunlight: " + (sunlight * 100) + "%");
+```
+
+**Moon Phase:**
+```java
+// Get current moon phase (0-7 by default)
+int moonPhase = WorldHelper.getMoonPhase(world);
+WorldHelper.log(world, "Moon phase: " + moonPhase);
+```
+
+**Setting Time:**
+```java
+// Set time of day (0.0-1.0)
+WorldHelper.setDayTime(world, 0.0);   // Midnight
+WorldHelper.setDayTime(world, 0.25);  // Sunrise
+WorldHelper.setDayTime(world, 0.5);   // Noon
+WorldHelper.setDayTime(world, 0.75);  // Sunset
+
+// Set specific game time
+Instant newTime = Instant.parse("2024-06-15T12:00:00Z");
+WorldHelper.setGameTime(world, newTime);
+```
+
+**Practical Examples:**
+```java
+// Spawn hostile mobs only at night
+if (WorldHelper.isNighttime(world)) {
+    EntityHelper.spawnNPC(world, "Skeleton_Fighter", x, y, z);
+}
+
+// Change behavior based on time of day
+int hour = WorldHelper.getCurrentHour(world);
+if (hour >= 6 && hour < 18) {
+    // Daytime behavior (6 AM - 6 PM)
+    WorldHelper.log(world, "NPCs are active");
+} else {
+    // Nighttime behavior
+    WorldHelper.log(world, "NPCs are sleeping");
+}
+
+// Moon phase events
+int moonPhase = WorldHelper.getMoonPhase(world);
+if (moonPhase == 0) {
+    WorldHelper.log(world, "Full moon! Werewolves appear!");
+}
+```
+
 ---
 
 ### EntityHelper Methods
