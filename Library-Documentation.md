@@ -686,76 +686,117 @@ if (BlockHelper.isAir(world, pos)) {
     WorldHelper.log(world, "Position is empty!");
 }
 
-#### `setBlock(world, position, blockId)` / `setBlock(world, x, y, z, blockId)`
-Set a block at a specific position.
+#### `setBlockByName(world, position, blockName)` / `setBlockByName(world, x, y, z, blockName)`
+Set a block by name at a specific position (recommended method).
 
 ```java
-// Get the current block ID first
-Vector3d pos = new Vector3d(100, 64, 100);
-int currentBlockId = BlockHelper.getBlock(world, pos);
-WorldHelper.log(world, "Current block ID: " + currentBlockId);
-
-// Set a block using a known block ID
-boolean success = BlockHelper.setBlock(world, pos, currentBlockId);
+// Set a block by name - easy and readable!
+boolean success = BlockHelper.setBlockByName(world, 100, 64, 100, "Rock_Stone");
 if (success) {
     WorldHelper.log(world, "Block placed successfully!");
 }
+
+// Using Vector3d position
+Vector3d pos = new Vector3d(100, 64, 100);
+BlockHelper.setBlockByName(world, pos, "Soil_Grass");
+
+// Example: Build a cobblestone path
+for (int x = 100; x <= 110; x++) {
+    BlockHelper.setBlockByName(world, x, 64, 100, "Rock_Stone_Cobble");
+}
+```
+
+#### `setBlock(world, position, blockId)` / `setBlock(world, x, y, z, blockId)`
+Set a block using numeric ID (use `setBlockByName` instead when possible).
+
+```java
+// Get block ID from name first
+int stoneId = BlockHelper.getBlockId("Rock_Stone");
+
+// Set using numeric ID
+boolean success = BlockHelper.setBlock(world, 100, 64, 100, stoneId);
 
 // Example: Copy a block from one location to another
 int sourceBlock = BlockHelper.getBlock(world, 100, 64, 100);
 BlockHelper.setBlock(world, 200, 64, 200, sourceBlock);
 ```
 
-**⚠️ IMPORTANT - Block IDs:**
-- Block IDs are **internal numeric identifiers** (e.g., 684, 1032, 105)
-- Block ID `1` may create an invisible/invalid block in some builds
-- **Best practice:** Use `getBlock()` to read existing block IDs from the world, then use those IDs
-- Common block IDs vary by Hytale version and aren't documented yet
-- To find valid block IDs: scan your world with `getBlocksInRegion()` and use the IDs you find
+**💡 TIP:** Use name-based methods (`setBlockByName`, `fillRegionByName`, etc.) for better code readability. Numeric IDs are still useful for copying blocks or advanced operations.
 
-#### `fillRegion(world, pos1, pos2, blockId)`
-Fill a rectangular region with a specific block type.
+#### `fillRegionByName(world, pos1, pos2, blockName)`
+Fill a rectangular region with a named block type (recommended).
 
 ```java
 // Create a stone platform
 Vector3d corner1 = new Vector3d(100, 64, 100);
 Vector3d corner2 = new Vector3d(110, 64, 110);
-int blocksSet = BlockHelper.fillRegion(world, corner1, corner2, 1); // Fill with stone
+int blocksSet = BlockHelper.fillRegionByName(world, corner1, corner2, "Rock_Stone");
 WorldHelper.log(world, "Created platform with " + blocksSet + " blocks");
 
-// Build a wall
-Vector3d wallStart = new Vector3d(100, 64, 100);
-Vector3d wallEnd = new Vector3d(100, 70, 110);
-BlockHelper.fillRegion(world, wallStart, wallEnd, 1);
+// Build a grass field
+BlockHelper.fillRegionByName(world, corner1, corner2, "Soil_Grass");
 ```
 
-#### `replaceBlocksInRegion(world, pos1, pos2, oldBlockId, newBlockId)`
-Replace all blocks of one type with another in a region.
+#### `fillRegion(world, pos1, pos2, blockId)`
+Fill a rectangular region with a block ID (use `fillRegionByName` when possible).
+
+```java
+// Using numeric ID
+int stoneId = BlockHelper.getBlockId("Rock_Stone");
+int blocksSet = BlockHelper.fillRegion(world, corner1, corner2, stoneId);
+```
+
+#### `replaceBlocksInRegionByName(world, pos1, pos2, oldBlockName, newBlockName)`
+Replace all blocks of one type with another in a region by name (recommended).
 
 ```java
 // Replace all dirt with grass in an area
 Vector3d corner1 = new Vector3d(90, 60, 90);
 Vector3d corner2 = new Vector3d(110, 70, 110);
-int replaced = BlockHelper.replaceBlocksInRegion(world, corner1, corner2, 3, 2); // dirt -> grass
-WorldHelper.log(world, "Replaced " + replaced + " blocks");
+int replaced = BlockHelper.replaceBlocksInRegionByName(
+    world, corner1, corner2, 
+    "Soil_Dirt",   // old block
+    "Soil_Grass"   // new block
+);
+WorldHelper.log(world, "Replaced " + replaced + " dirt blocks with grass");
 
-// Clear water from an area (replace with air)
-BlockHelper.replaceBlocksInRegion(world, corner1, corner2, 8, 0); // water -> air
+// Convert stone to cobblestone
+BlockHelper.replaceBlocksInRegionByName(world, corner1, corner2, "Rock_Stone", "Rock_Stone_Cobble");
+```
+
+#### `replaceBlocksInRegion(world, pos1, pos2, oldBlockId, newBlockId)`
+Replace blocks using numeric IDs (use `replaceBlocksInRegionByName` when possible).
+
+```java
+// Using numeric IDs
+int dirtId = BlockHelper.getBlockId("Soil_Dirt");
+int grassId = BlockHelper.getBlockId("Soil_Grass");
+int replaced = BlockHelper.replaceBlocksInRegion(world, corner1, corner2, dirtId, grassId);
+```
+
+#### `findNearbyBlocksByName(world, center, radius, blockName)`
+Find all positions of a specific block type by name within a radius (recommended).
+
+```java
+// Find all copper ore within 50 blocks
+Vector3d playerPos = EntityHelper.getPosition(player);
+List<Vector3i> copperOres = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "Ore_Copper_Stone");
+WorldHelper.log(world, "Found " + copperOres.size() + " copper ore blocks nearby");
+
+// Find all diamond ore
+List<Vector3i> diamonds = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "Ore_Diamond");
+for (Vector3i orePos : diamonds) {
+    WorldHelper.log(world, "Diamond at: " + orePos.getX() + ", " + orePos.getY() + ", " + orePos.getZ());
+}
 ```
 
 #### `findNearbyBlocks(world, center, radius, blockId)`
-Find all positions of a specific block type within a radius.
+Find blocks using numeric ID (use `findNearbyBlocksByName` when possible).
 
 ```java
-// Find all diamond ore within 50 blocks
-Vector3d playerPos = EntityHelper.getPosition(player);
-List<Vector3i> diamondOres = BlockHelper.findNearbyBlocks(world, playerPos, 50, 56); // 56 = diamond ore (example)
-WorldHelper.log(world, "Found " + diamondOres.size() + " diamond ore blocks nearby");
-
-// Highlight found blocks to player
-for (Vector3i orePos : diamondOres) {
-    WorldHelper.log(world, "Diamond ore at: " + orePos.getX() + ", " + orePos.getY() + ", " + orePos.getZ());
-}
+// Using numeric ID
+int diamondId = BlockHelper.getBlockId("Ore_Diamond");
+List<Vector3i> diamonds = BlockHelper.findNearbyBlocks(world, playerPos, 50, diamondId);
 ```
 
 #### `getBlocksInRegion(world, pos1, pos2)`
@@ -803,14 +844,14 @@ WorldHelper.log(world, "Area is " + clearPercentage + "% cleared");
 Vector3d corner1 = new Vector3d(100, 64, 100);
 Vector3d corner2 = new Vector3d(110, 64, 110);
 
-// Create stone floor
-BlockHelper.fillRegion(world, corner1, corner2, 1);
+// Create stone floor using name-based method
+BlockHelper.fillRegionByName(world, corner1, corner2, "Rock_Stone");
 
-// Create walls (4 separate fills)
-BlockHelper.fillRegion(world, new Vector3d(100, 65, 100), new Vector3d(100, 70, 110), 1); // West wall
-BlockHelper.fillRegion(world, new Vector3d(110, 65, 100), new Vector3d(110, 70, 110), 1); // East wall
-BlockHelper.fillRegion(world, new Vector3d(100, 65, 100), new Vector3d(110, 70, 100), 1); // North wall
-BlockHelper.fillRegion(world, new Vector3d(100, 65, 110), new Vector3d(110, 70, 110), 1); // South wall
+// Create cobblestone walls (4 separate fills)
+BlockHelper.fillRegionByName(world, new Vector3d(100, 65, 100), new Vector3d(100, 70, 110), "Rock_Stone_Cobble"); // West wall
+BlockHelper.fillRegionByName(world, new Vector3d(110, 65, 100), new Vector3d(110, 70, 110), "Rock_Stone_Cobble"); // East wall
+BlockHelper.fillRegionByName(world, new Vector3d(100, 65, 100), new Vector3d(110, 70, 100), "Rock_Stone_Cobble"); // North wall
+BlockHelper.fillRegionByName(world, new Vector3d(100, 65, 110), new Vector3d(110, 70, 110), "Rock_Stone_Cobble"); // South wall
 ```
 
 **Example 2: Ore detector command**
@@ -822,21 +863,35 @@ EventHelper.onPlayerJoinWorld(plugin, world -> {
             Entity player = event.getPlayer();
             Vector3d pos = EntityHelper.getPosition(player);
             
-            // Search for different ore types
-            int diamondCount = BlockHelper.findNearbyBlocks(world, pos, 50, 56).size();
-            int goldCount = BlockHelper.findNearbyBlocks(world, pos, 50, 14).size();
-            int ironCount = BlockHelper.findNearbyBlocks(world, pos, 50, 15).size();
+            // Search for different ore types using name-based methods
+            int diamondCount = BlockHelper.findNearbyBlocksByName(world, pos, 50, "Ore_Diamond").size();
+            int goldCount = BlockHelper.findNearbyBlocksByName(world, pos, 50, "Ore_Gold").size();
+            int copperCount = BlockHelper.findNearbyBlocksByName(world, pos, 50, "Ore_Copper_Stone").size();
             
             WorldHelper.log(world, "Ores within 50 blocks:");
             WorldHelper.log(world, "Diamond: " + diamondCount);
             WorldHelper.log(world, "Gold: " + goldCount);
-            WorldHelper.log(world, "Iron: " + ironCount);
+            WorldHelper.log(world, "Copper: " + copperCount);
         }
     });
 });
 ```
 
-**Example 3: Protected region system**
+**Example 3: Terrain transformation**
+```java
+// Convert a dirt area to grass
+Vector3d corner1 = new Vector3d(90, 60, 90);
+Vector3d corner2 = new Vector3d(110, 70, 110);
+int replaced = BlockHelper.replaceBlocksInRegionByName(world, corner1, corner2, "Soil_Dirt", "Soil_Grass");
+WorldHelper.log(world, "Transformed " + replaced + " dirt blocks to grass");
+
+// Create a stone path through grass
+for (int x = 95; x <= 105; x++) {
+    BlockHelper.setBlockByName(world, x, 64, 100, "Rock_Stone_Cobble");
+}
+```
+
+**Example 4: Protected region system**
 ```java
 // Check if player is trying to break blocks in a protected area
 world.getEventRegistry().registerListener(BreakBlockEvent.class, event -> {
