@@ -27,37 +27,6 @@ List<Vector3i> ores = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "
 
 All 3,951 block names are available in `src/main/java/org/grounditems/lib/BlockIds.java`.
 
-### Common Block Categories
-
-**Terrain Blocks:**
-- `Empty` - Air block
-- `Soil_Dirt` - Dirt
-- `Soil_Grass` - Grass
-- `Soil_Gravel_Sand` - Sand
-- `Soil_Snow` - Snow
-
-**Stone Types:**
-- `Rock_Stone` - Basic stone
-- `Rock_Stone_Cobble` - Cobblestone
-- `Rock_Stone_Brick` - Stone bricks
-- `Rock_Marble` - Marble
-- `Rock_Slate` - Slate
-- `Rock_Quartzite` - Quartzite
-- `Rock_Basalt` - Basalt
-
-**Ores:**
-- `Ore_Coal` - Coal ore
-- `Ore_Copper_Stone` - Copper ore
-- `Ore_Iron` - Iron ore
-- `Ore_Gold` - Gold ore
-- `Ore_Diamond` - Diamond ore
-
-**Wood & Plants:**
-- `Wood_Softwood_Planks` - Wooden planks
-- `Wood_Softwood_Log` - Wood logs
-- `Plant_Grass` - Grass plants
-- `Plant_Flower` - Flowers
-
 ## Looking Up Block Names
 
 ### Get Block Name from ID
