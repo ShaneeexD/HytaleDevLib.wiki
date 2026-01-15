@@ -506,7 +506,7 @@ Entity chicken = EntityHelper.spawnNPC(world, "Chicken", 110, 64, 100, (float) M
 - **Animals:** `Cow`, `Pig`, `Sheep`, `Rabbit`, `Fox`, `Deer_Doe`, `Chicken`, `Horse`
 - **Fish:** `Minnow`, `Salmon`, `Pike`, `Catfish`, `Bluegill`
 - **Hostile:** `Skeleton_Fighter`, `Trork_Warrior`, `Goblin`, `Zombie`
-- And many more! Any NPC role name in Hytale works.
+- And many more! Any NPC role name in Hytale works, find a comprehensive list here: https://hytalemodding.dev/en/docs/server/entities
 
 **How It Works:**
 EntityHelper uses Hytale's internal `NPCPlugin.spawnEntity()` method which properly:
