@@ -17,6 +17,8 @@ EcsEventHelper provides simplified access to ECS-based events in Hytale. These e
 - Tracking block modifications
 - Creating custom building or mining mechanics
 
+**Note:** Crafting detection is available through `EventHelper.onCraftRecipe()` instead of ECS events.
+
 ## Important Note
 
 ⚠️ **ECS events must be registered after you have a World instance.** Register them in the `AddPlayerToWorldEvent` callback, not in your plugin's `setup()` method.
