@@ -6,15 +6,16 @@ EcsEventHelper provides simplified access to ECS-based events in Hytale. These e
 
 **What it does:**
 - Creates and registers ECS systems automatically
-- Provides simple callbacks for block breaking and placing
+- Provides simple callbacks for block breaking, placing, and damage tracking
 - Filters out false positives (e.g., "Empty" blocks during placement)
-- Extracts block type and item information from events
+- Extracts block type, item information, and mining progress from events
 
 **When to use:**
 - Detecting when players break or place blocks
+- Tracking mining progress and tool effectiveness
 - Building protection systems or region management
 - Tracking block modifications
-- Creating custom building mechanics
+- Creating custom building or mining mechanics
 
 ## Important Note
 
@@ -71,6 +72,53 @@ EcsEventHelper.onBlockPlace(world, (position, itemId) -> {
 });
 ```
 
+### onBlockDamage(world, callback)
+
+Detects when a player damages a block (mining progress tracking).
+
+**Callback Parameters:**
+- `Vector3i position` - The exact position of the block being damaged
+- `String blockTypeId` - The block type ID (e.g., "Rock_Stone")
+- `float currentDamage` - The current accumulated damage on the block (0.0 to 1.0+)
+- `float damage` - The amount of damage being applied this tick
+- `String itemInHand` - The item ID in the player's hand (null if empty/hand)
+
+**Features:**
+- Fires continuously while a player is mining/damaging a block
+- Provides real-time mining progress information
+- Shows what tool is being used
+- Tracks damage accumulation
+
+**Example:**
+```java
+EcsEventHelper.onBlockDamage(world, (position, blockTypeId, currentDamage, damage, itemInHand) -> {
+    String tool = itemInHand != null ? itemInHand : "Hand";
+    
+    getLogger().at(Level.INFO).log("Mining " + blockTypeId + " at " + position);
+    getLogger().at(Level.INFO).log("  Progress: " + String.format("%.1f%%", currentDamage * 100));
+    getLogger().at(Level.INFO).log("  Tool: " + tool);
+    
+    // Example: Warn when block is almost broken
+    if (currentDamage >= 0.9f) {
+        WorldHelper.log(world, "Block almost broken!");
+    }
+    
+    // Example: Track mining speed with different tools
+    if ("Pickaxe_Diamond".equals(itemInHand)) {
+        // Player is using diamond pickaxe - fast mining!
+    }
+});
+```
+
+**Use Cases:**
+- Mining progress bars/indicators
+- Tool effectiveness tracking
+- Mining speed analysis
+- Custom mining mechanics
+- Block hardness testing
+- Mining fatigue effects
+- Protected block warnings
+
 ## Complete Usage Example
 
 ```java
@@ -99,6 +147,12 @@ protected void setup() {
         
         EcsEventHelper.onBlockPlace(world, (position, itemId) -> {
             getLogger().at(Level.INFO).log("[Place] " + itemId + " at " + position);
+        });
+        
+        EcsEventHelper.onBlockDamage(world, (position, blockTypeId, currentDamage, damage, itemInHand) -> {
+            String tool = itemInHand != null ? itemInHand : "Hand";
+            getLogger().at(Level.INFO).log("[Damage] " + blockTypeId + " - " + 
+                String.format("%.1f%%", currentDamage * 100) + " with " + tool);
         });
     });
 }
