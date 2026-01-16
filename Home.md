@@ -14,6 +14,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 ## Useful Information
 
 - [Block Mapping Usage](https://github.com/ShaneeexD/HytaleDevLib/wiki/Block-Mapping-Usage) - Full block ID/name matching
+- [Full Entity List](https://hytalemodding.dev/en/docs/server/entities)
 
 
 ## Features
