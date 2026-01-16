@@ -11,6 +11,11 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [BlockHelper](BlockHelper) - Block manipulation, region operations
 - [ComponentHelper](ComponentHelper) - ECS component operations
 
+## Useful Information
+
+- [Block Mapping Usage](Block Mapping Usage) - Full block ID/name matching
+
+
 ## Features
 
 This project provides a comprehensive utility library for Hytale modding with helpers for:
