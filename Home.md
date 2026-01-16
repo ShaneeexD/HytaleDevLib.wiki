@@ -1,6 +1,6 @@
-# Hytale Example Project Wiki
+# HytaleDevLib
 
-Welcome to the Hytale Example Project documentation!
+A utility library that simplifies common Hytale modding tasks by providing tested helpers, utilities, and workarounds for the Hytale API.
 
 ## Documentation
 
