@@ -10,6 +10,8 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
 - [BlockHelper](BlockHelper) - Block manipulation, region operations
 - [ComponentHelper](ComponentHelper) - ECS component operations
+- [InventoryHelper](InventoryHelper) - Inventory management, item giving/removing, hotbar operations
+- [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode
 
 ## Useful Information
 
@@ -26,6 +28,8 @@ This project provides a comprehensive utility library for Hytale modding with he
 - World operations - Tick tracking, messaging, logging, time/day system
 - Block operations - Name-based block setting, region filling, block finding
 - ECS component manipulation - Type-safe component operations
+- Inventory management - Give/remove items, check inventory, hotbar operations, slot management
+- Player utilities - Messaging, permissions, game mode checking
 
 ## Quick Start
 
