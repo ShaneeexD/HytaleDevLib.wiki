@@ -2,10 +2,6 @@
 
 A utility library that simplifies common Hytale modding tasks by providing tested helpers, utilities, and workarounds for the Hytale API.
 
-## Documentation
-
-- [Library Documentation](https://github.com/ShaneeexD/HytaleDevLib/blob/plugin/README_LIBRARY.md) - Complete HytaleDevLib API reference and usage guide
-
 ## Helper Classes
 
 - [EventHelper](EventHelper) - Simple global event registration (chat, items, player join/disconnect)
