@@ -4,15 +4,26 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 
 ## Documentation
 
-- **[Library Documentation](Library-Documentation)** - Complete HytaleDevLib API reference and usage guide
+- [Library Documentation](https://github.com/ShaneeexD/HytaleDevLib/blob/plugin/README_LIBRARY.md) - Complete HytaleDevLib API reference and usage guide
+
+## Helper Classes
+
+- [EventHelper](EventHelper) - Simple global event registration (chat, items, player join/disconnect)
+- [EcsEventHelper](EcsEventHelper) - ECS-based events (block breaking, placing)
+- [WorldHelper](WorldHelper) - World operations, tick tracking, time/day system
+- [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
+- [BlockHelper](BlockHelper) - Block manipulation, region operations
+- [ComponentHelper](ComponentHelper) - ECS component operations
 
 ## Features
 
 This project provides a comprehensive utility library for Hytale modding with helpers for:
-- **Event handling** - Item drops, pickups, player joins
-- **Entity management** - Teleportation, proximity searches, player homes, entity iteration
-- **World operations** - Tick tracking, messaging, logging
-- **ECS component manipulation** - Type-safe component operations
+
+- Event handling - Item drops, pickups, player joins, chat, disconnects, block breaking/placing
+- Entity management - Teleportation, proximity searches, player homes, entity iteration, NPC spawning
+- World operations - Tick tracking, messaging, logging, time/day system
+- Block operations - Name-based block setting, region filling, block finding
+- ECS component manipulation - Type-safe component operations
 
 ## Quick Start
 
@@ -29,10 +40,19 @@ for (Entity entity : allEntities) {
         EntityHelper.teleport(entity, new Vector3d(100, 64, 100));
     }
 }
+
+// Example: Detect block breaking
+this.getEventRegistry().registerGlobal(AddPlayerToWorldEvent.class, (event) -> {
+    World world = event.getWorld();
+    
+    EcsEventHelper.onBlockBreak(world, (position, blockTypeId) -> {
+        WorldHelper.log(world, "Block broken: " + blockTypeId + " at " + position);
+    });
+});
 ```
 
 ## Links
 
-- [GitHub Repository](https://github.com/ShaneeexD/Hytale-Example-Project)
+- [GitHub Repository](https://github.com/ShaneeexD/HytaleDevLib)
 - [Hytale Modding Docs](https://hytalemodding.dev)
-- [Hytale API Reference](https://hytale-api.netlify.app)
+- [Hytale API Reference](https://hytalemodding.dev/en/docs/server/api)
