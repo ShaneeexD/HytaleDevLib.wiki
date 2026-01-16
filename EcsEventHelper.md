@@ -121,6 +121,61 @@ EcsEventHelper.onBlockDamage(world, (position, blockTypeId, currentDamage, damag
 - Mining fatigue effects
 - Protected block warnings
 
+### onZoneDiscovery(world, callback)
+
+Detects when a player discovers a new zone on the map.
+
+**Callback Parameters:**
+- `WorldMapTracker.ZoneDiscoveryInfo discoveryInfo` - Complete zone discovery information
+
+**ZoneDiscoveryInfo Fields:**
+- `zoneName()` - The name of the discovered zone
+- `regionName()` - The region the zone belongs to
+- `display()` - Whether to display the discovery notification
+- `discoverySoundEventId()` - Sound event ID to play (can be null)
+- `icon()` - Zone icon identifier (can be null)
+- `major()` - Whether this is a major zone discovery
+- `duration()` - Display duration in seconds
+- `fadeInDuration()` - Fade in animation duration
+- `fadeOutDuration()` - Fade out animation duration
+
+**Features:**
+- Fires when a player enters a new zone for the first time
+- Provides complete zone metadata
+- Distinguishes between major and minor zones
+- Includes display and sound settings
+
+**Example:**
+```java
+EcsEventHelper.onZoneDiscovery(world, (discoveryInfo) -> {
+    String zoneName = discoveryInfo.zoneName();
+    String region = discoveryInfo.regionName();
+    
+    getLogger().at(Level.INFO).log("Player discovered: " + zoneName + " in " + region);
+    
+    // Example: Track exploration progress
+    if (discoveryInfo.major()) {
+        // Major zone discovered - award achievement
+        WorldHelper.log(world, "Major discovery: " + zoneName + "!");
+    }
+    
+    // Example: Custom rewards for specific zones
+    if ("Emerald_Grove".equals(zoneName)) {
+        // Give bonus items for discovering Emerald Grove
+        InventoryHelper.giveItem(player, "Gem_Emerald", 5);
+    }
+});
+```
+
+**Use Cases:**
+- Exploration tracking and statistics
+- Achievement systems for map discovery
+- Custom zone discovery rewards
+- Quest progression based on exploration
+- Zone-specific welcome messages
+- Map completion tracking
+- Region unlock systems
+
 ## Complete Usage Example
 
 ```java
@@ -155,6 +210,11 @@ protected void setup() {
             String tool = itemInHand != null ? itemInHand : "Hand";
             getLogger().at(Level.INFO).log("[Damage] " + blockTypeId + " - " + 
                 String.format("%.1f%%", currentDamage * 100) + " with " + tool);
+        });
+        
+        EcsEventHelper.onZoneDiscovery(world, (discoveryInfo) -> {
+            getLogger().at(Level.INFO).log("[Discovery] " + discoveryInfo.zoneName() + 
+                " in " + discoveryInfo.regionName());
         });
     });
 }
