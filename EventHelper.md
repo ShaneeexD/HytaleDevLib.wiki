@@ -7,10 +7,10 @@ Simplified event registration for common game events. Handles the boilerplate of
 **What it does:**
 - Registers event listeners without manual EventRegistry calls
 - Parses `LivingEntityInventoryChangeEvent` transactions to extract item details
-- Provides callbacks for item drops, pickups, player joins, chat, and disconnects
+- Provides callbacks for item drops, pickups, crafting, player joins, chat, and disconnects
 
 **When to use:**
-- Detecting when players drop or pick up items
+- Detecting when players drop, pick up, or craft items
 - Tracking player join/disconnect events
 - Monitoring chat messages
 - Avoiding manual transaction string parsing
@@ -95,6 +95,47 @@ EventHelper.onPlayerDisconnect(this, (username) -> {
 });
 ```
 
+### onCraftRecipe(plugin, callback)
+
+Detects when a player crafts an item.
+
+**Callback Parameters:**
+- `String outputItemId` - The crafted item ID (e.g., "Bench_Campfire", "Weapon_Arrow_Crude")
+- `int quantity` - The quantity crafted
+
+**How it works:**
+- Detects crafting through `LivingEntityInventoryChangeEvent` transaction patterns
+- Distinguishes crafting from regular item pickups by analyzing transaction structure
+- Crafting creates two transactions: materials removed, then crafted item added
+- Only the crafted item (output) is reported, not the materials consumed
+
+**Example:**
+```java
+EventHelper.onCraftRecipe(this, (outputItemId, quantity) -> {
+    getLogger().at(Level.INFO).log("Player crafted: " + quantity + "x " + outputItemId);
+    
+    // Example: Track crafting statistics
+    if (outputItemId.contains("Weapon_")) {
+        // Player crafted a weapon
+        incrementWeaponsCrafted();
+    }
+    
+    // Example: Give bonus items for specific crafts
+    if ("Bench_Campfire".equals(outputItemId)) {
+        // Give extra torches when crafting campfire
+        InventoryHelper.giveItem(player, "Furniture_Crude_Torch", 4);
+    }
+});
+```
+
+**Use Cases:**
+- Crafting statistics and achievements
+- Custom crafting rewards or bonuses
+- Economy systems (track item creation)
+- Recipe unlock progression
+- Crafting restrictions or limits
+- Material consumption tracking
+
 ## Complete Usage Example
 
 ```java
@@ -113,6 +154,10 @@ protected void setup() {
     
     EventHelper.onItemPickup(this, (itemId, quantity) -> {
         getLogger().at(Level.INFO).log("[Pickup] " + quantity + "x " + itemId);
+    });
+    
+    EventHelper.onCraftRecipe(this, (outputItemId, quantity) -> {
+        getLogger().at(Level.INFO).log("[Craft] " + quantity + "x " + outputItemId);
     });
     
     EventHelper.onPlayerDisconnect(this, (username) -> {
