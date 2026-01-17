@@ -15,6 +15,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 
 ## Useful Information
 
+- [Complete Block List](BlockList) - All 3,947+ blocks with IDs and names
 - [Full Entity List](https://hytalemodding.dev/en/docs/server/entities)
 
 
