@@ -4,14 +4,22 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 
 ## Helper Classes
 
+### Core Helpers
 - [EventHelper](EventHelper) - Simple global event registration (chat, items, player join/disconnect)
 - [EcsEventHelper](EcsEventHelper) - ECS-based events (block breaking, placing)
 - [WorldHelper](WorldHelper) - World operations, tick tracking, time/day system
 - [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
-- [BlockHelper](BlockHelper) - Block manipulation, region operations
 - [ComponentHelper](ComponentHelper) - ECS component operations
+
+### Block & Item Helpers
+- [BlockHelper](BlockHelper) - Block manipulation, region operations
+- [BlockStateHelper](BlockStateHelper) - Block state management (chests, signs, containers)
+- [ItemHelper](ItemHelper) - Item creation, container management, random slot placement
+
+### Player & UI Helpers
+- [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode, skin data
 - [InventoryHelper](InventoryHelper) - Inventory management, item giving/removing, hotbar operations
-- [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode
+- [UIHelper](UIHelper) - Custom pages, HUD management, UI animations
 
 ## Useful Information
 
@@ -23,13 +31,16 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 
 This project provides a comprehensive utility library for Hytale modding with helpers for:
 
-- Event handling - Item drops, pickups, player joins, chat, disconnects, block breaking/placing
-- Entity management - Teleportation, proximity searches, player homes, entity iteration, NPC spawning
-- World operations - Tick tracking, messaging, logging, time/day system
-- Block operations - Name-based block setting, region filling, block finding
-- ECS component manipulation - Type-safe component operations
-- Inventory management - Give/remove items, check inventory, hotbar operations, slot management
-- Player utilities - Messaging, permissions, game mode checking
+- **Event handling** - Item drops, pickups, player joins, chat, disconnects, block breaking/placing
+- **Entity management** - Teleportation, proximity searches, player homes, entity iteration, NPC spawning
+- **World operations** - Tick tracking, messaging, logging, time/day system
+- **Block operations** - Name-based block setting, region filling, block finding
+- **Block state management** - Working with chests, signs, and other stateful blocks
+- **Item & container operations** - Item creation, container filling (sequential & random), inventory queries
+- **ECS component manipulation** - Type-safe component operations
+- **Inventory management** - Give/remove items, check inventory, hotbar operations, slot management
+- **Player utilities** - Messaging, permissions, game mode checking, skin data access
+- **UI management** - Custom pages, HUD control, fade animations
 
 ## Quick Start
 
