@@ -38,7 +38,7 @@ Create an item stack with quantity 1.
 
 **Example:**
 ```java
-ItemStack sword = ItemHelper.createStack("Weapon_Iron_Sword");
+ItemStack sword = ItemHelper.createStack("Weapon_Sword_Iron");
 ```
 
 ---
@@ -353,8 +353,7 @@ if (state instanceof ItemContainerState chestState) {
     int itemsAdded = ItemHelper.fillContainerRandom(container,
         "Furniture_Crude_Torch", 2,
         "Ingredient_Bone_Fragment", 10,
-        "Item_Diamond", 5,
-        "Weapon_Iron_Sword", 1
+        "Weapon_Sword_Iron", 1
     );
     
     // Save the chest
