@@ -423,6 +423,6 @@ public void transitionPage(Entity player, CustomUIPage newPage, String newPageId
 ---
 
 ## Related Helpers
-- [WorldHelper](WorldHelper.md) - For tick scheduling and timing
-- [PlayerHelper](PlayerHelper.md) - For player-specific operations
-- [EntityHelper](EntityHelper.md) - For entity operations
+- [WorldHelper](WorldHelper) - For tick scheduling and timing
+- [PlayerHelper](PlayerHelper) - For player-specific operations
+- [EntityHelper](EntityHelper) - For entity operations
