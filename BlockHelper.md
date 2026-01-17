@@ -30,8 +30,8 @@ BlockHelper now supports **name-based block operations** similar to Minecraft mo
 BlockHelper.setBlockByName(world, x, y, z, "Rock_Stone");
 BlockHelper.setBlockByName(world, position, "Soil_Grass");
 
-// Get block ID from name
-int stoneId = BlockHelper.getBlockId("Rock_Stone"); // Returns 1032
+// Get block ID from name (uses game's native asset system)
+int stoneId = BlockHelper.getBlockId("Rock_Stone");
 
 // Fill a region with a named block
 Vector3d corner1 = new Vector3d(100, 64, 100);
@@ -49,7 +49,7 @@ int replaced = BlockHelper.replaceBlocksInRegionByName(
 List<Vector3i> diamonds = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "Ore_Copper_Stone");
 ```
 
-See `lib/BlockIds.java` for the complete list of 3,951 block names.
+**Note:** Block names are resolved dynamically using Hytale's native `BlockType` asset system, ensuring compatibility with game updates and modded blocks.
 
 ### getBlockName(blockId) / getBlockName(world, position) / getBlockName(world, x, y, z)
 
