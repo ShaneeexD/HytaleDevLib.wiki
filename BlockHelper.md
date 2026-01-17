@@ -49,7 +49,7 @@ int replaced = BlockHelper.replaceBlocksInRegionByName(
 List<Vector3i> diamonds = BlockHelper.findNearbyBlocksByName(world, playerPos, 50, "Ore_Copper_Stone");
 ```
 
-**Note:** Block names are resolved dynamically using Hytale's native `BlockType` asset system, ensuring compatibility with game updates and modded blocks.
+**Note:** Block names are resolved dynamically using Hytale's native `BlockType` asset system, ensuring compatibility with game updates and modded blocks. See the [Complete Block List](BlockList) for all available block names and IDs.
 
 ### getBlockName(blockId) / getBlockName(world, position) / getBlockName(world, x, y, z)
 
