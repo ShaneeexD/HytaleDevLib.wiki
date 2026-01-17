@@ -92,7 +92,7 @@ Add an existing item stack to a specific slot.
 
 **Example:**
 ```java
-ItemStack customItem = ItemHelper.createStack("Item_Diamond", 5);
+ItemStack customItem = ItemHelper.createStack("Rock_Gem_Diamond", 5);
 ItemHelper.addToContainerSlot(chest, 2, customItem);
 ```
 
@@ -110,7 +110,7 @@ Fill a container with multiple items in sequential order (slots 0, 1, 2, etc.).
 int added = ItemHelper.fillContainer(chest,
     "Furniture_Crude_Torch", 1,
     "Ingredient_Bone_Fragment", 10,
-    "Item_Diamond", 5
+    "Rock_Gem_Diamond", 5
 );
 // Items will be in slots 0, 1, 2
 ```
@@ -220,9 +220,9 @@ Check if a container has space for an item stack.
 
 **Example:**
 ```java
-ItemStack newItem = ItemHelper.createStack("Item_Diamond", 10);
+ItemStack newItem = ItemHelper.createStack("Rock_Gem_Diamond", 10);
 if (ItemHelper.hasSpace(chest, newItem)) {
-    ItemHelper.addToContainer(chest, "Item_Diamond", 10);
+    ItemHelper.addToContainer(chest, "Rock_Gem_Diamond", 10);
 }
 ```
 
@@ -363,7 +363,7 @@ if (state instanceof ItemContainerState chestState) {
     LOGGER.log("Added " + itemsAdded + " item types to chest");
     
     // Count specific items
-    int diamonds = ItemHelper.countItemInContainer(container, "Item_Diamond");
+    int diamonds = ItemHelper.countItemInContainer(container, "Rock_Gem_Diamond");
     LOGGER.log("Chest contains " + diamonds + " diamonds");
 }
 ```
