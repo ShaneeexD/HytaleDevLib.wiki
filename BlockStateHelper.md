@@ -341,6 +341,6 @@ When Hytale updates their block state system, this helper can be updated without
 ---
 
 ## Related Helpers
-- [ItemHelper](ItemHelper.md) - For working with items and containers
-- [BlockHelper](BlockHelper.md) - For placing and manipulating blocks
-- [WorldHelper](WorldHelper.md) - For world operations and tick scheduling
+- [ItemHelper](ItemHelper) - For working with items and containers
+- [BlockHelper](BlockHelper) - For placing and manipulating blocks
+- [WorldHelper](WorldHelper) - For world operations and tick scheduling
