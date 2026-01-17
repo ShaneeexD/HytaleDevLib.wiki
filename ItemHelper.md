@@ -381,6 +381,6 @@ if (state instanceof ItemContainerState chestState) {
 ---
 
 ## Related Helpers
-- [BlockStateHelper](BlockStateHelper.md) - For working with block states and containers
-- [InventoryHelper](InventoryHelper.md) - For player inventory operations
-- [BlockHelper](BlockHelper.md) - For placing and manipulating blocks
+- [BlockStateHelper](BlockStateHelper) - For working with block states and containers
+- [InventoryHelper](InventoryHelper) - For player inventory operations
+- [BlockHelper](BlockHelper) - For placing and manipulating blocks
