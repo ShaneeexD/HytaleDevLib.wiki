@@ -6,15 +6,17 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 
 ### Core Helpers
 - [EventHelper](EventHelper) - Simple global event registration (chat, items, player join/disconnect)
-- [EcsEventHelper](EcsEventHelper) - ECS-based events (block breaking, placing)
+- [EcsEventHelper](EcsEventHelper) - ECS-based events (block breaking, placing, zone discovery)
 - [WorldHelper](WorldHelper) - World operations, tick tracking, time/day system
 - [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
+- [ZoneHelper](ZoneHelper) - Zone discovery tracking, current zone queries, player-in-zone searches
 - [ComponentHelper](ComponentHelper) - ECS component operations
 
 ### Block & Item Helpers
 - [BlockHelper](BlockHelper) - Block manipulation, region operations
 - [BlockStateHelper](BlockStateHelper) - Block state management (chests, signs, containers)
 - [ItemHelper](ItemHelper) - Item creation, container management, random slot placement
+- [LootHelper](LootHelper) - Custom block drops, loot tables, item entity spawning
 
 ### Player & UI Helpers
 - [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode, skin data
@@ -34,8 +36,10 @@ This project provides a comprehensive utility library for Hytale modding with he
 - **Event handling** - Item drops, pickups, player joins, chat, disconnects, block breaking/placing
 - **Entity management** - Teleportation, proximity searches, player homes, entity iteration, NPC spawning
 - **World operations** - Tick tracking, messaging, logging, time/day system
+- **Zone tracking** - Zone discovery tracking, current zone queries, player-in-zone searches
 - **Block operations** - Name-based block setting, region filling, block finding
 - **Block state management** - Working with chests, signs, and other stateful blocks
+- **Custom loot drops** - Override block drops, custom loot tables, physical item entity spawning
 - **Item & container operations** - Item creation, container filling (sequential & random), inventory queries
 - **ECS component manipulation** - Type-safe component operations
 - **Inventory management** - Give/remove items, check inventory, hotbar operations, slot management
@@ -64,6 +68,16 @@ this.getEventRegistry().registerGlobal(AddPlayerToWorldEvent.class, (event) -> {
     
     EcsEventHelper.onBlockBreak(world, (position, blockTypeId) -> {
         WorldHelper.log(world, "Block broken: " + blockTypeId + " at " + position);
+    });
+});
+
+// Example: Custom block drops
+EventHelper.onPlayerJoinWorld(plugin, world -> {
+    // Make stone drop diamonds
+    LootHelper.registerBlockLootReplacement(world, "Rock_Stone", (pos, blockType) -> {
+        return Arrays.asList(
+            new LootHelper.ItemDrop("Rock_Gem_Diamond", 3)
+        );
     });
 });
 ```
