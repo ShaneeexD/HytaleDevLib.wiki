@@ -2,6 +2,8 @@
 
 Utilities for tracking item container changes in Hytale. Provides easy-to-use methods for detecting when items are added, removed, or changed in containers like chests, furnaces, and other block-based item storage.
 
+Note: Currently only works with chests, other containers are WIP.
+
 ## Overview
 
 **What it does:**
