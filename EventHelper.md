@@ -56,11 +56,38 @@ Fires when a player joins the world.
 **Callback Parameters:**
 - `World world` - The world the player joined
 
+**Note:** This event fires when a player is being added to the world, but the player may not be in `world.getPlayers()` yet. Use this to get the world reference, then check for existing players or wait for them to be fully added.
+
 **Example:**
 ```java
 EventHelper.onPlayerJoinWorld(this, world -> {
     getLogger().at(Level.INFO).log("Player joined world: " + world.getName());
     // Example: Send welcome message, initialize player data
+});
+```
+
+### onPlayerJoinWorldWithUUID(plugin, callback)
+
+Fires when a player joins the world with access to their UUID and username.
+
+**Callback Parameters:**
+- `World world` - The world the player joined
+- `UUID uuid` - The player's unique identifier
+- `String username` - The player's username
+
+**How it works:**
+- Extracts the player UUID from the event's Holder component immediately
+- Waits 50 ticks (2.5 seconds) for the player to be fully added to the world
+- Retrieves the username using EntityHelper methods
+- Calls the callback with all three parameters
+
+**Example:**
+```java
+EventHelper.onPlayerJoinWorldWithUUID(this, (world, uuid, username) -> {
+    getLogger().at(Level.INFO).log("Player " + username + " (" + uuid + ") joined " + world.getName());
+    // Example: Load player data by UUID, send personalized welcome message
+    loadPlayerData(uuid);
+    sendWelcomeMessage(username);
 });
 ```
 
@@ -85,13 +112,31 @@ EventHelper.onPlayerChat(this, (username, message) -> {
 Fires when a player disconnects from the server.
 
 **Callback Parameters:**
+- `UUID uuid` - The player's unique identifier
 - `String username` - The username of the player who disconnected
 
 **Example:**
 ```java
-EventHelper.onPlayerDisconnect(this, (username) -> {
+EventHelper.onPlayerDisconnect(this, (uuid, username) -> {
+    getLogger().at(Level.INFO).log(username + " (" + uuid + ") left the server");
+    // Example: Save player data by UUID, broadcast leave message
+    savePlayerData(uuid);
+    broadcastLeaveMessage(username);
+});
+```
+
+### onPlayerDisconnectByName(plugin, callback)
+
+Fires when a player disconnects from the server (legacy method, username only).
+
+**Callback Parameters:**
+- `String username` - The username of the player who disconnected
+
+**Example:**
+```java
+EventHelper.onPlayerDisconnectByName(this, (username) -> {
     getLogger().at(Level.INFO).log(username + " left the server");
-    // Example: Save player data, broadcast leave message
+    // Example: Simple leave message without UUID tracking
 });
 ```
 
@@ -144,6 +189,12 @@ protected void setup() {
     getLogger().at(Level.INFO).log("Setting up plugin...");
     
     // Register all event listeners
+    EventHelper.onPlayerJoinWorldWithUUID(this, (world, uuid, username) -> {
+        getLogger().at(Level.INFO).log("[Join] " + username + " (" + uuid + ") joined " + world.getName());
+        // Load player data by UUID
+        loadPlayerData(uuid);
+    });
+    
     EventHelper.onPlayerChat(this, (username, message) -> {
         getLogger().at(Level.INFO).log("[Chat] " + username + ": " + message);
     });
@@ -160,8 +211,10 @@ protected void setup() {
         getLogger().at(Level.INFO).log("[Craft] " + quantity + "x " + outputItemId);
     });
     
-    EventHelper.onPlayerDisconnect(this, (username) -> {
-        getLogger().at(Level.INFO).log("[Disconnect] " + username + " left");
+    EventHelper.onPlayerDisconnect(this, (uuid, username) -> {
+        getLogger().at(Level.INFO).log("[Disconnect] " + username + " (" + uuid + ") left");
+        // Save player data by UUID
+        savePlayerData(uuid);
     });
 }
 ```
