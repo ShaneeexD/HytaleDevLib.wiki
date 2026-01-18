@@ -31,7 +31,7 @@ Note: Currently only works with chests, other containers are WIP.
 
 #### enableAutoTracking(world, callback)
 
-**NEW!** Enable automatic container tracking for a world. This will automatically register listeners on ALL containers as they are placed by players, and unregister them when destroyed.
+Enable automatic container tracking for a world. This will automatically register listeners on ALL containers as they are placed by players, and unregister them when destroyed.
 
 **How it works:**
 - Uses `EcsEventHelper.onBlockPlace()` to detect when containers are placed
