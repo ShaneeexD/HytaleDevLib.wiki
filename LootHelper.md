@@ -26,15 +26,15 @@ Register custom loot that is **added alongside** default block drops.
 
 **Parameters:**
 - `World world` - The world to register the loot table in
-- `String blockTypeId` - The block type ID (e.g., "Rock_Stone", "Ore_Coal")
+- `String blockTypeId` - The block type ID (e.g., "Rock_Stone", "Ore_Gold_Stone")
 - `BiFunction<Vector3i, String, List<ItemDrop>> lootProvider` - Function that returns list of custom drops
 
 **Example:**
 ```java
-// Add bonus coal drops (keeps default drops)
-LootHelper.registerBlockLoot(world, "Ore_Coal", (pos, blockType) -> {
+// Add bonus cobble drops (keeps default drops)
+LootHelper.registerBlockLoot(world, "Rock_Stone", (pos, blockType) -> {
     return Arrays.asList(
-        new LootHelper.ItemDrop("Resource_Coal", 2) // +2 bonus coal
+        new LootHelper.ItemDrop("Rock_Stone_Cobble", 2) // +2 bonus coal
     );
 });
 ```
@@ -45,7 +45,7 @@ Register custom loot that **completely replaces** default block drops.
 
 **Parameters:**
 - `World world` - The world to register the loot table in
-- `String blockTypeId` - The block type ID (e.g., "Rock_Stone", "Ore_Coal")
+- `String blockTypeId` - The block type ID (e.g., "Rock_Stone", "Ore_Gold_Stone")
 - `BiFunction<Vector3i, String, List<ItemDrop>> lootProvider` - Function that returns list of custom drops
 
 **How it works:**
@@ -111,7 +111,7 @@ new LootHelper.ItemDrop("Rock_Gem_Diamond", 1)
 ### Random Drop Quantities
 
 ```java
-LootHelper.registerBlockLootReplacement(world, "Ore_Gold", (pos, blockType) -> {
+LootHelper.registerBlockLootReplacement(world, "Ore_Gold_Stone", (pos, blockType) -> {
     Random random = new Random();
     int dropAmount = random.nextInt(3) + 1; // 1-3 gold
     
