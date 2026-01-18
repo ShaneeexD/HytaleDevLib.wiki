@@ -18,6 +18,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [ItemHelper](ItemHelper) - Item creation, container management, random slot placement
 - [LootHelper](LootHelper) - Custom block drops, loot tables, item entity spawning
 - [ContainerHelper](ContainerHelper) - Container change tracking, chest protection, item logging
+- [EquipmentHelper](EquipmentHelper) - Equipment change tracking (armor, offhand/utility, tools)
 
 ### Player & UI Helpers
 - [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode, skin data
@@ -42,6 +43,7 @@ This project provides a comprehensive utility library for Hytale modding with he
 - **Block state management** - Working with chests, signs, and other stateful blocks
 - **Custom loot drops** - Override block drops, custom loot tables, physical item entity spawning
 - **Container tracking** - Automatic transaction parsing with ContainerTransaction API, interaction-based registration, correct shift-click detection, protection systems
+- **Equipment tracking** - Detect equip/unequip/replace for armor, offhand/utility and tools with parsed `EquipmentChange`
 - **Item & container operations** - Item creation, container filling (sequential & random), inventory queries
 - **ECS component manipulation** - Type-safe component operations
 - **Inventory management** - Give/remove items, check inventory, hotbar operations, slot management
