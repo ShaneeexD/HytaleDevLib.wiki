@@ -342,6 +342,6 @@ DeathHelper uses Hytale's Entity Component System (ECS) to listen for `DeathComp
 
 ## See Also
 
-- **EntityHelper** - Get entity information, spawn NPCs, teleport entities
-- **EcsEventHelper** - Listen to other ECS events (block break, zone discovery, etc.)
-- **EventHelper** - Listen to player join/leave events
+- [EntityHelper](EntityHelper) - Get entity information, spawn NPCs, teleport entities
+- [EcsEventHelper](EcsEventHelper) - Listen to other ECS events (block break, zone discovery, etc.)
+- [EventHelper](EventHelper) - Listen to player join/leave events
