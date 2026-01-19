@@ -7,6 +7,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 ### Core Helpers
 - [EventHelper](EventHelper) - Simple global event registration (chat, items, player join/disconnect)
 - [EcsEventHelper](EcsEventHelper) - ECS-based events (block breaking, placing, zone discovery)
+- [DeathHelper](DeathHelper) - Entity death tracking with killer info, damage source, and death position
 - [WorldHelper](WorldHelper) - World operations, tick tracking, time/day system
 - [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
 - [ZoneHelper](ZoneHelper) - Zone discovery tracking, current zone queries, player-in-zone searches
@@ -36,6 +37,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 This project provides a comprehensive utility library for Hytale modding with helpers for:
 
 - **Event handling** - Item drops, pickups, player joins, chat, disconnects, block breaking/placing/interaction
+- **Death tracking** - Entity death detection with killer info, damage source, death position, automatic name resolution
 - **Entity management** - Teleportation, proximity searches, player homes, entity iteration, NPC spawning
 - **World operations** - Tick tracking, messaging, logging, time/day system
 - **Zone tracking** - Zone discovery tracking, current zone queries, player-in-zone searches
