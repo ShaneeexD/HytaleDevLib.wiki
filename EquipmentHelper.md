@@ -82,7 +82,73 @@ The callback receives an `EquipmentChange` describing the change:
 - `getOldQuantity()` / `getNewQuantity()` - quantities
 - `getArmorSlot()` - returns `ItemArmorSlot` for armor changes (or null)
 
+### Cancellation
+
+- `isCancelled()` - check if the change has been cancelled
+- `setCancelled(boolean)` - cancel the equipment change
+
+When you call `setCancelled(true)`, the equipment change will be reverted:
+- The old item is restored to the equipment slot
+- The new item is returned to its source inventory slot (preserving durability, metadata, etc.)
+
+## Cancelling Equipment Changes
+
+You can prevent equipment changes by calling `setCancelled(true)` in your callback:
+
+```java
+EquipmentHelper.onEquipmentChange(world, player, (change, container) -> {
+    // Prevent equipping diamond armor
+    if (change.isEquipping() && change.getNewItemId() != null) {
+        if (change.getNewItemId().contains("Adamantite")) {
+            change.setCancelled(true);
+            WorldHelper.log(world, "You cannot equip Adamantite armor!");
+        }
+    }
+});
+```
+
+### Use Cases for Cancellation
+
+**Class/Level Restrictions:**
+```java
+if (change.isEquipping() && change.getNewItemId().contains("Adamantite")) {
+    if (playerLevel < 10) {
+        change.setCancelled(true);
+        WorldHelper.log(world, "You must be level 10 to wear Adamantite armor!");
+    }
+}
+```
+
+**Cursed Items:**
+```java
+if (change.isUnequipping() && change.getOldItemId().contains("Cursed")) {
+    change.setCancelled(true);
+    WorldHelper.log(world, "The cursed item cannot be removed!");
+}
+```
+
+**Zone Restrictions:**
+```java
+if (change.isEquipping() && isInPeacefulZone(player)) {
+    if (change.getSlotType() == EquipmentSlotType.ARMOR) {
+        change.setCancelled(true);
+        WorldHelper.log(world, "No armor allowed in peaceful zones!");
+    }
+}
+```
+
+**Permission-Based Equipment:**
+```java
+if (change.isEquipping() && change.getNewItemId().contains("VIP")) {
+    if (!hasVIPPermission(player)) {
+        change.setCancelled(true);
+        WorldHelper.log(world, "This is VIP-only equipment!");
+    }
+}
+```
+
 ## Notes
 
 - `EquipmentHelper` listens to equipment containers. Inventory (storage/hotbar) events may still fire separately when items are moved around.
 - If you want only equipment changes, filter by `change.getSlotType()`.
+- Cancelled equipment changes will restore items to their exact original slots, preserving durability and metadata.
