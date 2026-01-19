@@ -502,5 +502,4 @@ Modifiers are applied in this order:
 ## See Also
 
 - **EffectHelper** - Apply status effects to entities (coming soon)
-- **DamageHelper** - Apply damage with specific causes (coming soon)
-- **EntityHelper** - Entity management and queries
+- [EntityHelper](EntiterHelper) - Entity management and queries
