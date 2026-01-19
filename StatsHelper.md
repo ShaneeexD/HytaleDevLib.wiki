@@ -502,4 +502,4 @@ Modifiers are applied in this order:
 ## See Also
 
 - **EffectHelper** - Apply status effects to entities (coming soon)
-- [EntityHelper](EntiterHelper) - Entity management and queries
+- [EntityHelper](EntityHelper) - Entity management and queries
