@@ -306,13 +306,13 @@ public void applyStrengthPotion(Entity player, float duration) {
     // Add 1.3x stamina multiplier
     StatsHelper.addMultiplicativeModifier(player, "Stamina", "strength_potion", 1.3f);
     
-    player.sendMessage("💪 Strength potion applied!");
+    player.sendMessage("Strength potion applied!");
     
     // Remove after duration
     WorldHelper.scheduleTask(world, () -> {
         StatsHelper.removeModifier(player, "Health", "strength_potion");
         StatsHelper.removeModifier(player, "Stamina", "strength_potion");
-        player.sendMessage("💪 Strength potion wore off.");
+        player.sendMessage("Strength potion wore off.");
     }, (int)(duration * 20)); // Convert seconds to ticks
 }
 ```
@@ -332,7 +332,7 @@ WorldHelper.onTick(world, () -> {
             } else {
                 // Out of stamina - slow down player
                 stopSprinting(player);
-                player.sendMessage("⚡ Out of stamina!");
+                player.sendMessage("Out of stamina!");
             }
         } else {
             // Regenerate stamina when not sprinting
@@ -372,7 +372,7 @@ public void applyClassBonuses(Entity player, String playerClass) {
             break;
     }
     
-    player.sendMessage("✨ Class bonuses applied: " + playerClass);
+    player.sendMessage("Class bonuses applied: " + playerClass);
 }
 ```
 
@@ -459,7 +459,7 @@ public void levelUp(Entity player) {
     StatsHelper.maximizeStat(player, "Stamina");
     StatsHelper.maximizeStat(player, "Mana");
     
-    player.sendMessage("🎉 Level Up! Stats increased!");
+    player.sendMessage("Level Up! Stats increased!");
 }
 ```
 
