@@ -26,6 +26,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [PlayerHelper](PlayerHelper) - Player utilities, messaging, permissions, game mode, skin data
 - [InventoryHelper](InventoryHelper) - Inventory management, item giving/removing, hotbar operations
 - [UIHelper](UIHelper) - Custom pages, HUD management, UI animations
+- [TitleHelper](TitleHelper) - On-screen title notifications (major/minor), fade animations
 
 ### Audio & Visual Helpers
 - [ParticleHelper](ParticleHelper) - Particle effect spawning (535+ particle systems), 2D/3D particles, scale control
