@@ -391,7 +391,7 @@ public void showTitleSequence(World world, Entity player) {
 
 ## See Also
 
-- **PlayerHelper** - Player messaging and management
-- **UIHelper** - Custom pages and HUD control
-- **WorldHelper** - Timing and scheduling
-- **ZoneHelper** - Zone discovery tracking
+- [PlayerHelper](PlayerHelper) - Player messaging and management
+- [UIHelper](UIHelper) - Custom pages and HUD control
+- [WorldHelper](WorldHelper) - Timing and scheduling
+- [ZoneHelper](ZoneHelper) - Zone discovery tracking
