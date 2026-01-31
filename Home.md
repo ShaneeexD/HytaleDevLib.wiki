@@ -18,7 +18,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [BlockHelper](BlockHelper) - Block manipulation, region operations
 - [BlockStateHelper](BlockStateHelper) - Block state management (chests, signs, containers)
 - [ItemHelper](ItemHelper) - Item creation, container management, random slot placement, dropped item entity management (get, filter, remove, teleport)
-- [LootHelper](LootHelper) - Custom block drops, loot tables, item entity spawning
+- [LootHelper](LootHelper) - Custom block drops, mob loot with chance-based drops, loot tables, item entity spawning
 - [ContainerHelper](ContainerHelper) - Container change tracking, chest protection, item logging
 - [EquipmentHelper](EquipmentHelper) - Equipment change tracking (armor, offhand/utility, tools)
 
@@ -52,7 +52,7 @@ This project provides a comprehensive utility library for Hytale modding with he
 - **Zone tracking** - Zone discovery tracking, current zone queries, player-in-zone searches
 - **Block operations** - Name-based block setting, region filling, block finding
 - **Block state management** - Working with chests, signs, and other stateful blocks
-- **Custom loot drops** - Override block drops, custom loot tables, physical item entity spawning
+- **Custom loot drops** - Override block drops, mob loot with chance-based drops (10% rare items, 50% uncommon, etc.), custom loot tables, physical item entity spawning
 - **Container tracking** - Automatic transaction parsing with ContainerTransaction API, interaction-based registration, correct shift-click detection, protection systems
 - **Equipment tracking** - Detect equip/unequip/replace for armor, offhand/utility and tools with parsed `EquipmentChange`
 - **Item & container operations** - Item creation, container filling (sequential & random), inventory queries
