@@ -13,6 +13,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [EntityHelper](EntityHelper) - Entity queries, teleportation, NPC spawning
 - [ZoneHelper](ZoneHelper) - Zone discovery tracking, current zone queries, player-in-zone searches
 - [ComponentHelper](ComponentHelper) - ECS component operations
+- [QuestHelper](QuestHelper) - Quest system support with objectives, rewards, and prerequisites
 
 ### Block & Item Helpers
 - [BlockHelper](BlockHelper) - Block manipulation, region operations
@@ -27,6 +28,7 @@ A utility library that simplifies common Hytale modding tasks by providing teste
 - [InventoryHelper](InventoryHelper) - Inventory management, item giving/removing, hotbar operations
 - [UIHelper](UIHelper) - Custom pages, HUD management, UI animations
 - [TitleHelper](TitleHelper) - On-screen title notifications (major/minor), fade animations
+- [EconomyHelper](EconomyHelper) - Currency operations, balance checks, transaction utilities
 
 ### Audio & Visual Helpers
 - [ParticleHelper](ParticleHelper) - Particle effect spawning (535+ particle systems), 2D/3D particles, scale control
